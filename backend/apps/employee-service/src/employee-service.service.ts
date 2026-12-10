@@ -59,7 +59,7 @@ export class EmployeeServiceService {
   async validateUser(email: string, password: string) {
     const employee = await this.employeeRepo
       .createQueryBuilder('employee')
-      .addSelect('employee.passworHash')
+      .addSelect('employee.passwordHash')
       .where('employee.email = :email', { email })
       .getOne();
 
