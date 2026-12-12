@@ -109,13 +109,13 @@ export class EmployeeServiceService {
   }
 
   async findByIds(ids: number[]) {
-    if (ids.length) return [];
+    if (!ids.length) return [];
 
     return this.employeeRepo.find({ where: { id: In(ids) } });
   }
 
   async countActive() {
-    return this.employeeRepo.find({ where: { isActive: true } })
+    return this.employeeRepo.count({ where: { isActive: true } });
   }
 
   async create(dto: CreateEmployeeDto) {
