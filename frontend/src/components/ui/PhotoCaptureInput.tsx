@@ -119,21 +119,23 @@ export function PhotoCaptureInput({
       )}
 
       {isCameraOpen ? (
-        <div className="overflow-hidden rounded-xl border border-slate-300 bg-black">
+        <div className="relative rounded-xl border border-slate-300 bg-black">
           <video
             ref={videoRef}
             autoPlay
             playsInline
             muted
-            className="max-h-72 w-full object-cover"
+            className="w-full object-cover"
           />
-          <div className="flex items-center justify-end gap-2 bg-slate-900 px-3 py-2.5">
-            <Button type="button" variant="secondary" size="sm" onClick={stopCamera}>
-              <X className="h-4 w-4" /> Batal
-            </Button>
-            <Button type="button" size="sm" onClick={captureFromCamera}>
-              <Camera className="h-4 w-4" /> Ambil Foto
-            </Button>
+          <div className="absolute bottom-2 right-2">
+            <div className="flex items-center justify-end gap-2 px-3 py-2.5">
+              <Button type="button" variant="secondary" size="sm" onClick={stopCamera}>
+                <X className="h-4 w-4" /> Batal
+              </Button>
+              <Button type="button" size="sm" onClick={captureFromCamera}>
+                <Camera className="h-4 w-4" /> Ambil Foto
+              </Button>
+            </div>
           </div>
         </div>
       ) : previewUrl ? (
