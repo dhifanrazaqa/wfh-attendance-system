@@ -164,3 +164,16 @@ Saat script seed dijalankan, database otomatis memiliki:
 - **HRD**: `hrd@company.com` / `Password123!`
 - **Karyawan 1**: `budi@company.com` / `Password123!`
 - **Karyawan 2**: `siti@company.com` / `Password123!`
+
+---
+
+## Bagian 3: Future Plan & Pengembangan Lanjutan
+
+Untuk pengembangan tahap berikutnya jika aplikasi digunakan pada skala perusahaan yang lebih besar, beberapa peningkatan yang direncanakan:
+
+- **Caching untuk Data Ringkasan**: Menyimpan sementara hasil ringkasan kehadiran hari ini (misalnya dengan Redis) agar tidak selalu melakukan query berulang ke database setiap kali HRD membuka halaman monitoring.
+- **Penyimpanan Foto di Cloud Storage**: Memindahkan penyimpanan foto bukti WFH dari folder lokal server ke cloud storage (seperti S3) dan memperkecil ukuran gambar saat upload agar lebih hemat penyimpanan serta mudah diakses dari banyak server.
+- **Migrasi Database yang Terkontrol**: Mengganti pembuatan tabel otomatis (`synchronize: true`) dengan file migrasi database agar perubahan skema tabel lebih aman saat aplikasi sudah digunakan secara aktif.
+- **Peningkatan Keamanan Login**: Menambahkan batasan percobaan login (rate limit) untuk mencegah penyalahgunaan, fitur refresh token, serta opsi ganti password mandiri bagi karyawan.
+- **Pagination & Export Laporan**: Menambahkan navigasi halaman (pagination) di tampilan tabel monitoring untuk data yang semakin banyak, serta fitur export rekap absensi bulanan (CSV/Excel) untuk membantu pekerjaan HRD.
+- **Pengujian Otomatis Lanjutan**: Melengkapi unit test backend yang sudah ada dengan pengujian di sisi frontend dan pengujian alur pengguna secara menyeluruh sebelum rilis.
