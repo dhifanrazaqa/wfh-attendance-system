@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { Pencil, Plus, Power, Search } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -92,7 +92,7 @@ export function HrdEmployeesPage() {
     setIsModalOpen(true);
   };
 
-  const handleSave = async (e: FormEvent) => {
+  const handleSave = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setFormError('');
     setIsSaving(true);

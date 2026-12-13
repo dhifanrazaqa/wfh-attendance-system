@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type SubmitEvent } from 'react';
 import { CheckCircle2, Clock, Image as ImageIcon, LogIn, LogOut } from 'lucide-react';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
@@ -50,7 +50,7 @@ export function EmployeeAttendancePage() {
   const isCheckedIn = Boolean(todayRecord);
   const isCheckedOut = Boolean(todayRecord?.checkOutTime);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError('');
     setSuccessMsg('');
